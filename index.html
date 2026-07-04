@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charish Esplana | Creative Virtual Assistant Portfolio</title>
+<meta name="description" content="Portfolio of Charish G. Esplana — Creative Virtual Assistant specializing in WordPress website design, online course platforms, and email marketing automation.">
+<style>
+  :root{
+    --navy:#1b2a41;
+    --navy-light:#2b3f5c;
+    --gold:#c9a227;
+    --cream:#f6f1e7;
+    --cream-dark:#eee6d6;
+    --white:#ffffff;
+    --text:#2c2c2c;
+    --muted:#6b6b6b;
+    --border:#e0d8c5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:Georgia,"Times New Roman",serif;
+    color:var(--navy);
+  }
+  a{color:var(--navy);text-decoration:none;}
+  .container{
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* NAV */
+  nav{
+    background:var(--navy);
+    padding:18px 0;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+  }
+  nav .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  nav .logo{
+    color:var(--white);
+    font-family:Georgia,serif;
+    font-size:20px;
+    letter-spacing:1px;
+  }
+  nav .logo span{color:var(--gold);}
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+  }
+  nav ul a{
+    color:var(--cream);
+    font-size:14px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    opacity:0.85;
+    transition:opacity 0.2s;
+  }
+  nav ul a:hover{opacity:1;color:var(--gold);}
+
+  /* HERO */
+  header.hero{
+    padding:80px 0 60px;
+    text-align:center;
+  }
+  .avatar{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Georgia,serif;
+    font-size:38px;
+    margin:0 auto 24px;
+    border:3px solid var(--gold);
+    overflow:hidden;
+  }
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  header.hero h1{
+    font-size:42px;
+    margin-bottom:8px;
+    letter-spacing:0.5px;
+  }
+  header.hero .tagline{
+    font-size:18px;
+    color:var(--muted);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  header.hero .location{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:28px;
+  }
+  header.hero p.bio{
+    max-width:640px;
+    margin:0 auto 30px;
+    font-size:16px;
+    color:#444;
+  }
+  .contact-row{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    padding:11px 24px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.3px;
+    transition:transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:var(--white);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--navy);
+    border:1.5px solid var(--navy);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,0.12);}
+
+  /* SECTIONS */
+  section{
+    padding:60px 0;
+  }
+  section.alt{
+    background:var(--cream-dark);
+  }
+  .section-title{
+    text-align:center;
+    margin-bottom:12px;
+    font-size:30px;
+  }
+  .section-sub{
+    text-align:center;
+    color:var(--muted);
+    max-width:560px;
+    margin:0 auto 40px;
+    font-size:15px;
+  }
+  .eyebrow{
+    text-align:center;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:12px;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+  }
+  .skill-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px;
+  }
+  .skill-card h3{
+    font-size:16px;
+    margin-bottom:12px;
+    color:var(--navy);
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    background:var(--cream-dark);
+    border:1px solid var(--border);
+    color:#3a3a3a;
+    font-size:13px;
+    padding:5px 12px;
+    border-radius:20px;
+  }
+
+  /* PROJECT */
+  .project-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:36px;
+    margin-bottom:20px;
+  }
+  .project-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .project-header h3{font-size:22px;}
+  .project-role{
+    color:var(--gold);
+    font-weight:700;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .project-body ul{
+    margin:16px 0 22px 20px;
+    font-size:15px;
+    color:#3a3a3a;
+  }
+  .project-body li{margin-bottom:8px;}
+  .project-links{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  /* MOCKUP PREVIEW (recreated abstract layout, not actual site content) */
+  .mockup-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin:22px 0 26px;
+  }
+  @media(max-width:640px){.mockup-wrap{grid-template-columns:1fr;}}
+  .mockup{
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    background:#faf6ec;
+  }
+  .mockup-bar{
+    background:var(--navy);
+    padding:8px 12px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .mockup-bar .dot{width:8px;height:8px;border-radius:50%;background:#8a94a6;}
+  .mockup-label{
+    color:var(--cream);
+    font-size:11px;
+    margin-left:8px;
+    letter-spacing:0.5px;
+  }
+  .mockup-body{padding:16px;}
+  .mockup-hero-circle{
+    width:60px;height:60px;border-radius:50%;
+    background:var(--gold);
+    margin:0 auto 10px;
+  }
+  .mockup-line{
+    height:9px;
+    border-radius:4px;
+    background:#d8cfb8;
+    margin-bottom:8px;
+  }
+  .mockup-line.dark{background:var(--navy-light);opacity:0.3;}
+  .mockup-stats{display:flex;gap:14px;margin-top:14px;}
+  .mockup-stat{flex:1;text-align:center;}
+  .mockup-stat .num{color:var(--gold);font-weight:700;font-size:16px;font-family:Georgia,serif;}
+  .mockup-stat .lbl{font-size:9px;color:var(--muted);margin-top:2px;}
+  .mockup-cards{display:flex;gap:8px;margin-top:14px;}
+  .mockup-course-card{
+    flex:1;
+    background:var(--navy-light);
+    border-radius:6px;
+    height:70px;
+    position:relative;
+  }
+  .mockup-course-card .badge{
+    position:absolute;top:6px;right:6px;
+    background:var(--gold);
+    font-size:7px;
+    padding:2px 6px;
+    border-radius:8px;
+    color:var(--navy);
+    font-weight:700;
+  }
+
+  /* EXPERIENCE */
+  .exp-item{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:26px 30px;
+    margin-bottom:18px;
+  }
+  .exp-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .exp-title{font-size:18px;color:var(--navy);font-weight:700;}
+  .exp-dates{color:var(--gold);font-size:13px;font-weight:700;}
+  .exp-client{color:var(--muted);font-size:14px;margin-bottom:12px;font-style:italic;}
+  .exp-item ul{margin-left:20px;font-size:14.5px;color:#3a3a3a;}
+  .exp-item li{margin-bottom:6px;}
+
+  /* EDUCATION */
+  .edu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+  }
+  .edu-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px;
+  }
+  .edu-card .deg{font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .edu-card .school{font-size:14px;color:var(--muted);}
+  .edu-card .dates{font-size:12px;color:var(--gold);font-weight:700;margin-top:6px;}
+
+  /* FOOTER */
+  footer{
+    background:var(--navy);
+    color:var(--cream);
+    padding:50px 0 30px;
+    text-align:center;
+  }
+  footer h2{color:var(--white);font-size:26px;margin-bottom:10px;}
+  footer p{color:#c7cede;margin-bottom:22px;}
+  footer .contact-row a{color:var(--white);}
+  footer .contact-row .btn-outline{border-color:var(--gold);color:var(--gold);}
+  footer .copyright{
+    margin-top:36px;
+    font-size:12px;
+    color:#8f9bb3;
+  }
+
+  @media(max-width:600px){
+    header.hero h1{font-size:32px;}
+    .project-card{padding:24px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">CHARISH <span>ESPLANA</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="about">
+  <div class="container">
+    <div class="avatar"><img src="profile.jpg" alt="Charish G. Esplana"></div>
+    <h1>Charish G. Esplana</h1>
+    <div class="tagline">Creative Virtual Assistant — Website Design &amp; Digital Marketing Support</div>
+    <div class="location">Davao, Philippines</div>
+    <p class="bio">I design and maintain WordPress websites (20+ built, 4 currently live) while keeping the
+      admin side of a business running smoothly — from online course platforms to email marketing automation
+      with ActiveCampaign and Zapier. My background in technical support means I solve problems calmly and
+      communicate clearly with clients.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:esplanacharish88@gmail.com">Email Me</a>
+      <a class="btn btn-outline" href="#work">View My Work</a>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="container">
+    <div class="eyebrow">What I Work With</div>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <p class="section-sub">Three years of hands-on experience across web design, marketing automation, and day-to-day operations.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Design &amp; Web</h3>
+        <div class="chip-row">
+          <span class="chip">WordPress (Design &amp; Maintenance)</span>
+          <span class="chip">Canva</span>
+          <span class="chip">Graphic Design</span>
+          <span class="chip">GoHighLevel (basics)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Marketing &amp; Automation</h3>
+        <div class="chip-row">
+          <span class="chip">ActiveCampaign</span>
+          <span class="chip">Zapier</span>
+          <span class="chip">Typeform</span>
+          <span class="chip">Meta Business Suite</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Project &amp; Time Management</h3>
+        <div class="chip-row">
+          <span class="chip">Trello</span>
+          <span class="chip">ClickUp</span>
+          <span class="chip">Calendly</span>
+          <span class="chip">Clockify</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Domains &amp; Hosting</h3>
+        <div class="chip-row">
+          <span class="chip">Namecheap</span>
+          <span class="chip">Squarespace</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>AI Tools</h3>
+        <div class="chip-row">
+          <span class="chip">Claude</span>
+          <span class="chip">ChatGPT</span>
+          <span class="chip">Manus</span>
+          <span class="chip">Otter.ai</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Security &amp; Media</h3>
+        <div class="chip-row">
+          <span class="chip">1Password</span>
+          <span class="chip">Vimeo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="work">
+  <div class="container">
+    <div class="eyebrow">Featured Project</div>
+    <h2 class="section-title">Website &amp; Online Academy</h2>
+    <p class="section-sub">A live client site I've designed and maintained since 2023.</p>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-role">Website Designer &amp; Administrator · 2023–Present</div>
+          <h3>Lisa Smith — Financial Education Brand &amp; Members-Only Academy</h3>
+        </div>
+      </div>
+
+      <div class="mockup-wrap">
+        <div class="mockup">
+          <div class="mockup-bar">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="mockup-label">Public Homepage</div>
+          </div>
+          <img src="lisasmith-homepage.jpg" alt="Lisa Smith website homepage" style="width:100%;display:block;">
+        </div>
+        <div class="mockup">
+          <div class="mockup-bar">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="mockup-label">Member Academy Dashboard</div>
+          </div>
+          <img src="lisasmith-academy.jpg" alt="Lisa Smith member academy dashboard" style="width:100%;display:block;">
+        </div>
+      </div>
+
+      <div class="project-body">
+        <ul>
+          <li>Designed and maintain the public marketing site in WordPress — hero section, program stats, a step-by-step teaching module, video testimonials, and a membership signup flow.</li>
+          <li>Built and manage the members-only Academy portal serving 200+ enrolled students/members: organizing enrolled courses into a clean dashboard, uploading new class recordings and lesson content, and structuring quizzes for students.</li>
+          <li>Set up a "resume last session" experience so returning students can pick up their courses where they left off.</li>
+          <li>Connected the site to ActiveCampaign and Zapier for automated enrollment emails and student notifications, saving an estimated 5-10 hours per week of manual outreach.</li>
+          <li>Manage domain and hosting (Namecheap, Squarespace) and handle day-to-day updates and troubleshooting.</li>
+        </ul>
+        <div class="project-links">
+          <a class="btn btn-primary" href="https://www.lisasmith.com/" target="_blank" rel="noopener">View Live Site ↗</a>
+          <a class="btn btn-outline" href="https://www.lisasmith.com/academy/" target="_blank" rel="noopener">View Academy ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <div class="container">
+    <div class="eyebrow">Weekly Output</div>
+    <h2 class="section-title">Social &amp; Marketing Graphics</h2>
+    <p class="section-sub">10+ branded graphics produced weekly in Canva to keep the client's social channels consistent and on-schedule.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <img src="design-1.jpg" alt="Promotional offer graphic" style="width:100%;border-radius:6px;margin-bottom:14px;display:block;">
+        <h3>Promotional / Offer Graphics</h3>
+        <p style="font-size:14px;color:#555;">Bold headline typography paired with the client's professional photography, brand gold/navy accents, and a clear call-to-action — built for paid and organic social posts.</p>
+      </div>
+      <div class="skill-card">
+        <img src="design-2.jpg" alt="Quote and story graphic" style="width:100%;border-radius:6px;margin-bottom:14px;display:block;">
+        <h3>Quote &amp; Story Graphics</h3>
+        <p style="font-size:14px;color:#555;">Text overlays on candid brand photography with consistent font pairing and color treatment, used to keep the feed cohesive between promotional posts.</p>
+      </div>
+      <div class="skill-card">
+        <img src="design-3.jpg" alt="Product mockup graphic" style="width:100%;border-radius:6px;margin-bottom:14px;display:block;">
+        <h3>Product / Mockup Graphics</h3>
+        <p style="font-size:14px;color:#555;">Phone and device mockups showcasing course/resource previews, combined with lifestyle photography and brand logo placement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="testimonial">
+  <div class="container">
+    <div class="eyebrow">In Their Words</div>
+    <h2 class="section-title">What My Client Says</h2>
+    <div class="project-card" style="text-align:center;max-width:700px;margin:0 auto;">
+      <p style="font-family:Georgia,serif;font-size:20px;color:var(--navy);font-style:italic;line-height:1.5;margin-bottom:18px;">
+        "Thank you for always being willing to work out problems and find great solutions. I love having you on the team."
+      </p>
+      <div style="font-weight:700;color:var(--gold);letter-spacing:0.5px;">— Lisa Smith, Client</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="eyebrow">Career So Far</div>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <div class="exp-title">Virtual Assistant — Website Design &amp; Administrative Support</div>
+        <div class="exp-dates">2023 – Present</div>
+      </div>
+      <div class="exp-client">Client: Lisa Smith</div>
+      <ul>
+        <li>Designed and built 20+ WordPress websites over 4 years, currently maintaining 4 live, published sites for the business — using AI-assisted workflows to cut typical build time from months down to about one week.</li>
+        <li>Produced 10+ marketing and social media graphics weekly using Canva, keeping a consistent posting schedule across social channels.</li>
+        <li>Managed the online academy's course platform for 200+ enrolled students/members, uploading and organizing class recordings and notifying students biweekly so they could access replays.</li>
+        <li>Automated email marketing and follow-up workflows using ActiveCampaign and Zapier, saving an estimated 5-10 hours per week of manual outreach.</li>
+        <li>Handled day-to-day administrative support, keeping systems reliable enough that clients and students typically only needed to reach out 1-2 times a week, and coordinating schedules via Calendly.</li>
+        <li>Tracked projects and logged time using Trello, ClickUp, and Clockify to keep multi-site work organized and on schedule.</li>
+        <li>Managed domain and hosting accounts for multiple active sites via Namecheap and Squarespace.</li>
+        <li>Adopted AI tools (Claude, ChatGPT, Manus, Otter.ai) to speed up website design, content writing, and admin turnaround.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <div class="exp-title">Technical Support Representative</div>
+        <div class="exp-dates">2018 – 2020</div>
+      </div>
+      <div class="exp-client">Concentrix</div>
+      <ul>
+        <li>Delivered technical troubleshooting and customer support across phone, chat, and email in a high-volume, fast-paced BPO environment.</li>
+        <li>Promoted from entry-level to Elite performance tier for consistently high CSAT scores, earning recurring performance incentives.</li>
+        <li>Built a reputation for calm, solution-focused customer service, consistently resolving client concerns without escalation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="eyebrow">Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="deg">Juris Doctor (In Progress)</div>
+        <div class="school">University of Southern Mindanao (USM)</div>
+        <div class="dates">2024 – Present</div>
+      </div>
+      <div class="edu-card">
+        <div class="deg">Bachelor of Political Science</div>
+        <div class="school">Notre Dame of Kidapawan City</div>
+        <div class="dates">2020 – 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <h2>Let's Work Together</h2>
+    <p>Open to virtual assistant, website design, and marketing support roles.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:esplanacharish88@gmail.com">esplanacharish88@gmail.com</a>
+      <a class="btn btn-outline" href="tel:+639486425994">+63 948 642 5994</a>
+    </div>
+    <div class="copyright">© 2026 Charish G. Esplana · Davao, Philippines</div>
+  </div>
+</footer>
+
+</body>
+</html>
